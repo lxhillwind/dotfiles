@@ -10,13 +10,14 @@ set -e
 #   - else if more players are playing, try last choice, "$prefer_players"
 #   (only when they are playing);
 #   - else, try with the same order (but without requiring playing state);
-# - else, launch "quodlibet", and use it!
+# - else, launch "$player_default", and use it!
 
 
+player_default=quodlibet
 state_file=${XDG_RUNTIME_DIR:-/tmp}/playerctl-wrapper.state
 
 prefer_players=(
-    quodlibet
+    "$player_default"
     mpv
 )
 
@@ -61,9 +62,9 @@ else
 fi
 
 if [[ -z $player_to_use ]]; then
-    quodlibet &!
+    "$player_default" &!
     sleep 1
-    player_to_use=quodlibet
+    player_to_use="$player_default"
 fi
 
 set -x

@@ -49,7 +49,8 @@ main()
     ffmpeg -i $input_file -vn temp.flac
     opusenc $opt[@] --bitrate $output_bitrate temp.flac $output_file
     rm -f cover.jpg cover.orig.jpg temp.flac
-    rsgain custom -s i $output_file
+    # opus: use -o s (--opus-mode=s); since AIMP android only supports r128 for opus.
+    rsgain custom -s i -o s -- $output_file
 }
 
 main $@
